@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Videojuegos - Página básica</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">🎮 Videojuegos</a>
+
+      <nav aria-label="Navegación principal">
+        <a href="#destacados">Destacados</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#reseñas">Reseñas</a>
+      </nav>
+
+      <button id="themeBtn" class="theme-btn" type="button" aria-label="Cambiar tema">🌓</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Explora videojuegos, géneros y reseñas</h1>
+          <p class="lead">
+            Una página simple y funcional como base para tu proyecto: lista de videojuegos,
+            tarjetas por categoría y una sección de reseñas.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#destacados">Ver destacados</a>
+            <a class="btn btn-ghost" href="#reseñas">Leer reseñas</a>
+          </div>
+        </div>
+
+        <div class="hero-card" role="img" aria-label="Ilustración de videojuegos">
+          <div class="stat">
+            <span class="stat-num" id="statPlayers">120</span>
+            <span class="stat-label">jugadores</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statGames">36</span>
+            <span class="stat-label">títulos</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statGenres">9</span>
+            <span class="stat-label">géneros</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="destacados" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Destacados</h2>
+          <p>Ejemplos de videojuegos (puedes reemplazarlos por los tuyos).</p>
+        </div>
+
+        <div class="grid" id="gamesGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="categorias" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Categorías</h2>
+          <p>Filtros rápidos para explorar por género.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtros de categorías">
+          <button type="button" class="chip is-active" data-filter="Todos">Todos</button>
+          <button type="button" class="chip" data-filter="Acción">Acción</button>
+          <button type="button" class="chip" data-filter="RPG">RPG</button>
+          <button type="button" class="chip" data-filter="Aventura">Aventura</button>
+          <button type="button" class="chip" data-filter="Estrategia">Estrategia</button>
+          <button type="button" class="chip" data-filter="Deportes">Deportes</button>
+        </div>
+
+        <div class="category-cards">
+          <article class="category-card">
+            <h3>Acción</h3>
+            <p>Combate, velocidad y reflejos.</p>
+          </article>
+          <article class="category-card">
+            <h3>RPG</h3>
+            <p>Historias, habilidades y progresión.</p>
+          </article>
+          <article class="category-card">
+            <h3>Aventura</h3>
+            <p>Exploración y narrativa.</p>
+          </article>
+          <article class="category-card">
+            <h3>Estrategia</h3>
+            <p>Planificación y toma de decisiones.</p>
+          </article>
+          <article class="category-card">
+            <h3>Deportes</h3>
+            <p>Competencia y modos multijugador.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reseñas" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Reseñas</h2>
+          <p>Una sección básica con formulario (sin backend).</p>
+        </div>
+
+        <div class="review-layout">
+          <div class="review-form">
+            <h3>Deja tu reseña</h3>
+            <form id="reviewForm">
+              <label>
+                Nombre
+                <input name="name" type="text" placeholder="Tu nombre" required />
+              </label>
+
+              <label>
+                Videojuego
+                <input name="game" type="text" placeholder="Ej: Elden Ring" required />
+              </label>
+
+              <label>
+                Valoración (1-5)
+                <input name="rating" type="number" min="1" max="5" value="5" required />
+              </label>
+
+              <label>
+                Comentario
+                <textarea name="comment" rows="4" placeholder="Escribe tu opinión..." required></textarea>
+              </label>
+
+              <button class="btn" type="submit">Publicar reseña</button>
+            </form>
+          </div>
+
+          <div class="review-list" aria-live="polite">
+            <h3>Últimas reseñas</h3>
+            <ul id="reviewsUl" class="reviews"></ul>
+            <p class="hint">Tip: al enviar, se guardará en <strong>localStorage</strong> de este navegador.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Videojuegos</span>
+      <span class="muted">Hecho con HTML, CSS y JavaScript</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
